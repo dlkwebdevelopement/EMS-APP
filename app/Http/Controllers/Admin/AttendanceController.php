@@ -20,6 +20,7 @@ class AttendanceController extends Controller
         // Auto mark absent if shift ended and check_out is missing
         Attendance::autoMarkMissedCheckouts();
 
+<<<<<<< HEAD
         $date       = $request->filled('date') ? Carbon::parse($request->date) : Carbon::today();
         $month      = (int) ($request->month ?? $date->month);
         $year       = (int) ($request->year ?? $date->year);
@@ -58,6 +59,21 @@ class AttendanceController extends Controller
 
         $employees = $empQuery->get();
         $report    = [];
+=======
+        $date  = $request->date ? Carbon::parse($request->date) : Carbon::today();
+        $month = (int) $date->month;
+        $year  = (int) $date->year;
+
+        // Today's attendance records with workShift relation
+        $attendances = Attendance::with(['employee', 'workShift'])
+            ->whereDate('date', $date)
+            ->paginate(10)->withQueryString();
+
+        $employees = Employee::where('is_active', true)->get();
+
+        // Monthly summary expected by the index view's summary cards
+        $report = [];
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
         foreach ($employees as $employee) {
             $monthAttendance = $employee->attendance()
@@ -76,7 +92,13 @@ class AttendanceController extends Controller
             ];
         }
 
+<<<<<<< HEAD
         return $report;
+=======
+        return view('admin.attendance.index', compact(
+            'attendances', 'employees', 'date', 'month', 'year', 'report'
+        ));
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     }
 
     // =========================================================================
@@ -191,6 +213,7 @@ class AttendanceController extends Controller
 
     public function report(Request $request)
     {
+<<<<<<< HEAD
         return $this->index($request);
     }
 
@@ -244,6 +267,32 @@ class AttendanceController extends Controller
             'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',
             'Expires'             => '0',
         ]);
+=======
+        $month = (int) ($request->month ?? Carbon::now()->month);
+        $year  = (int) ($request->year  ?? Carbon::now()->year);
+
+        $employees = Employee::where('is_active', true)->get();
+        $report    = [];
+
+        foreach ($employees as $employee) {
+            $attendance = $employee->attendance()
+                ->whereMonth('date', $month)
+                ->whereYear('date',  $year)
+                ->get();
+
+            $report[] = [
+                'employee' => $employee,
+                'present'  => $attendance->where('status', 'present')->count(),
+                'absent'   => $attendance->where('status', 'absent')->count(),
+                'late'     => $attendance->where('status', 'late')->count(),
+                'half_day' => $attendance->where('status', 'half_day')->count(),
+                'holiday'  => $attendance->where('status', 'holiday')->count(),
+                'overtime' => $attendance->sum('overtime_hours'),
+            ];
+        }
+
+        return view('admin.attendance.report', compact('report', 'month', 'year'));
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     }
 
     // =========================================================================

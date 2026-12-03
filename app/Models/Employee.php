@@ -410,6 +410,7 @@ class Employee extends Authenticatable
 
         return $years . '.' . $months . ' Yrs (' . $years . ' Yr ' . $months . ' Mo' . ($months > 1 ? 's' : '') . ')';
     }
+<<<<<<< HEAD
 
     /**
      * Normalize a department name so inconsistent casing/whitespace
@@ -496,4 +497,6 @@ class Employee extends Authenticatable
         $normalized = strtolower(preg_replace('/\s+/', ' ', trim($department)));
         return $query->whereRaw('LOWER(TRIM(department)) = ?', [$normalized]);
     }
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 }

@@ -132,6 +132,7 @@ class TimeSheetController extends Controller
     {
         $month = $request->month ?? Carbon::now()->month;
         $year = $request->year ?? Carbon::now()->year;
+<<<<<<< HEAD
         $department = $request->filled('department') ? trim($request->department) : null;
 
         $query = TimeSheet::with('employee')
@@ -146,13 +147,23 @@ class TimeSheetController extends Controller
 
         $timeSheets = $query->get();
         $departments = Employee::distinctNormalizedDepartments();
+=======
+
+        $timeSheets = TimeSheet::with('employee')
+            ->whereMonth('date', $month)
+            ->whereYear('date', $year)
+            ->get();
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
         $summary = [];
         foreach ($timeSheets->groupBy('employee_id') as $employeeId => $sheets) {
             $employee = Employee::find($employeeId);
+<<<<<<< HEAD
             if (!$employee) {
                 continue;
             }
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
             $summary[] = [
                 'employee' => $employee,
                 'total_hours' => $sheets->sum('total_hours'),
@@ -162,6 +173,10 @@ class TimeSheetController extends Controller
             ];
         }
 
+<<<<<<< HEAD
         return view('admin.time-sheets.report', compact('summary', 'month', 'year', 'departments'));
+=======
+        return view('admin.time-sheets.report', compact('summary', 'month', 'year'));
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     }
 }

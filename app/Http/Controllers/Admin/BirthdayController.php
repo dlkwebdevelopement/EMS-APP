@@ -90,7 +90,11 @@ class BirthdayController extends Controller
             'employee' => $employee,
             'type' => $request->type,
             'message' => $request->message
+<<<<<<< HEAD
         ], function($message) use ($employee, $request) {
+=======
+        ], function($message) use ($employee) {
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
             $message->to($employee->email)
                     ->subject("Happy " . ucfirst($request->type) . " from the Team!");
         });
@@ -145,7 +149,11 @@ class BirthdayController extends Controller
                 'employee' => $employee,
                 'type' => $request->type,
                 'message' => $request->message
+<<<<<<< HEAD
             ], function($message) use ($employee, $request) {
+=======
+            ], function($message) use ($employee) {
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                 $message->to($employee->email)
                         ->subject("Happy " . ucfirst($request->type) . " from the Team!");
             });
@@ -163,6 +171,7 @@ class BirthdayController extends Controller
             
             $sent++;
         }
+<<<<<<< HEAD
 
         $msg = $sent > 0
             ? "{$sent} " . ucfirst($request->type) . " wishes sent successfully!"
@@ -177,6 +186,10 @@ class BirthdayController extends Controller
         }
 
         return redirect()->back()->with('success', $msg);
+=======
+        
+        return redirect()->back()->with('success', "{$sent} " . ucfirst($request->type) . " wishes sent successfully!");
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     }
     
     public function getUpcoming()

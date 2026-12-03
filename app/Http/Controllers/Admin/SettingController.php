@@ -4,14 +4,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
 class SettingController extends Controller
 {
     public function index()
     {
+<<<<<<< HEAD
         $admin = Auth::guard('admin')->user();
         $appInfo = [
             'name' => config('app.name', 'DLK EMS'),
@@ -66,5 +70,8 @@ class SettingController extends Controller
     public function restoreDatabase()
     {
         return redirect()->route('admin.settings.index')->with('info', 'System restore is managed by the server administrator.');
+=======
+        return view('admin.settings.index');
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     }
 }

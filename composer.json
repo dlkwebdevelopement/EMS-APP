@@ -13,7 +13,11 @@
         "laravel/jetstream": "^5.5",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
+<<<<<<< HEAD
         "kreait/laravel-firebase": "^6.0 || ^7.0",
+=======
+        "kreait/laravel-firebase": "^5.9",
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
         "spatie/laravel-permission": "^6.25"
     },
     "require-dev": {

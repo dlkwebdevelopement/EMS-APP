@@ -171,11 +171,16 @@
                                             @endforeach
                                         </div>
                                     </div>
+<<<<<<< HEAD
                                     @php
                                         $daysLeft = (int) now()->startOfDay()->diffInDays(\Carbon\Carbon::parse($item['date'])->startOfDay(), false);
                                     @endphp
                                     <span class="badge bg-primary">
                                         {{ $daysLeft === 1 ? '1 day' : $daysLeft . ' days' }}
+=======
+                                    <span class="badge bg-primary">
+                                        {{ \Carbon\Carbon::parse($item['date'])->diffInDays(now()) }} days
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                                     </span>
                                 </div>
                             </div>
@@ -228,11 +233,16 @@
                                             @endforeach
                                         </div>
                                     </div>
+<<<<<<< HEAD
                                     @php
                                         $daysLeft = (int) now()->startOfDay()->diffInDays(\Carbon\Carbon::parse($item['date'])->startOfDay(), false);
                                     @endphp
                                     <span class="badge bg-info">
                                         {{ $daysLeft === 1 ? '1 day' : $daysLeft . ' days' }}
+=======
+                                    <span class="badge bg-info">
+                                        {{ \Carbon\Carbon::parse($item['date'])->diffInDays(now()) }} days
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                                     </span>
                                 </div>
                             </div>
@@ -385,6 +395,7 @@ function bulkSendWishes(type) {
         }
     }).then((result) => {
         if (result.isConfirmed) {
+<<<<<<< HEAD
             // Show loading state ONLY on the clicked button for the selected wish type
             const targetBtn = type === 'birthday'
                 ? document.getElementById('bulkBirthdayBtn')
@@ -395,6 +406,19 @@ function bulkSendWishes(type) {
                 btn.disabled = true;
                 btn.dataset.originalHtml = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+=======
+            // Show loading state on buttons
+            const birthdayBtn = document.getElementById('bulkBirthdayBtn');
+            const anniversaryBtn = document.getElementById('bulkAnniversaryBtn');
+            const buttons = [birthdayBtn, anniversaryBtn];
+            
+            buttons.forEach(btn => {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.dataset.originalHtml = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                }
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
             });
             
             $.ajax({

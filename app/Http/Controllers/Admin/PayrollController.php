@@ -467,8 +467,13 @@ class PayrollController extends Controller
 
             foreach ($payrolls as $row) {
                 fputcsv($file, [
+<<<<<<< HEAD
                     $row->employee->employee_code ?? '-',
                     $row->employee->name ?? '-',
+=======
+                    $row->employee->employee_code,
+                    $row->employee->name,
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                     $row->basic_salary,
                     $row->allowances,
                     $row->deductions,

@@ -10,7 +10,11 @@
     <div class="card glass-panel mb-4">
         <div class="card-body p-4">
             <form action="{{ route('admin.assets.reports.index') }}" method="GET" class="row g-3 align-items-end">
+<<<<<<< HEAD
                 <div class="col-md-6 col-lg-2">
+=======
+                <div class="col-md-3">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                     <label class="form-label text-xs fw-bold text-muted uppercase">Category</label>
                     <select name="category_id" class="form-select border-soft">
                         <option value="">All Categories</option>
@@ -21,7 +25,11 @@
                         @endforeach
                     </select>
                 </div>
+<<<<<<< HEAD
                 <div class="col-md-6 col-lg-2">
+=======
+                <div class="col-md-2">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                     <label class="form-label text-xs fw-bold text-muted uppercase">Status</label>
                     <select name="status" class="form-select border-soft">
                         <option value="">All Statuses</option>
@@ -32,6 +40,7 @@
                         @endforeach
                     </select>
                 </div>
+<<<<<<< HEAD
                 <div class="col-md-6 col-lg-3">
                     <label class="form-label text-xs fw-bold text-muted uppercase">From Date</label>
                     <input type="date" name="date_from" class="form-control border-soft asset-date-input" value="{{ request('date_from') }}">
@@ -45,6 +54,21 @@
                         <i class="fas fa-filter me-1"></i> Apply
                     </button>
                     <a href="{{ route('admin.assets.reports.index') }}" class="btn btn-outline-secondary px-3" title="Reset Filters">
+=======
+                <div class="col-md-2">
+                    <label class="form-label text-xs fw-bold text-muted uppercase">From Date</label>
+                    <input type="date" name="date_from" class="form-control border-soft" value="{{ request('date_from') }}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label text-xs fw-bold text-muted uppercase">To Date</label>
+                    <input type="date" name="date_to" class="form-control border-soft" value="{{ request('date_to') }}">
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">
+                        <i class="fas fa-filter me-1"></i> Apply
+                    </button>
+                    <a href="{{ route('admin.assets.reports.index') }}" class="btn btn-outline-secondary">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                         <i class="fas fa-undo"></i>
                     </a>
                 </div>
@@ -53,14 +77,21 @@
     </div>
 
     <!-- Summary & Actions -->
+<<<<<<< HEAD
     <div class="row g-3 mb-4 align-items-center">
         <div class="col-12 col-xl-5">
             <div class="d-flex align-items-center flex-wrap gap-2">
+=======
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <div class="d-flex align-items-center">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                 <div class="bg-success text-white rounded-pill px-4 py-2 shadow-sm d-inline-flex align-items-center">
                     <i class="fas fa-calculator me-2"></i>
                     <span class="text-xs me-2">Report Valuation:</span>
                     <span class="fw-bold fs-5">₹{{ number_format($totalCost, 2) }}</span>
                 </div>
+<<<<<<< HEAD
                 <div class="text-muted text-xs fw-bold fst-italic">{{ count($assets) }} Items in this report</div>
             </div>
         </div>
@@ -76,6 +107,23 @@
                     <i class="fas fa-microchip me-1 text-warning"></i> Hardware Components
                 </a>
                 <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm">
+=======
+                <div class="ms-3 text-muted text-xs fw-bold italic">{{ count($assets) }} Items in this report</div>
+            </div>
+        </div>
+        <div class="col-md-6 text-end">
+            <div class="btn-group shadow-sm text-nowrap">
+                <a href="{{ route('admin.assets.reports.invoice', request()->all()) }}" target="_blank" class="btn btn-dark">
+                    <i class="fas fa-file-invoice me-1 text-success"></i> Inventory Invoice
+                </a>
+                <a href="{{ route('admin.assets.reports.maintenance.invoice', request()->all()) }}" target="_blank" class="btn btn-outline-dark">
+                    <i class="fas fa-tools me-1 text-primary"></i> Maintenance Statement
+                </a>
+                <a href="{{ route('admin.assets.reports.components.invoice', request()->all()) }}" target="_blank" class="btn btn-outline-dark">
+                    <i class="fas fa-microchip me-1 text-warning"></i> Hardware Components
+                </a>
+                <button type="button" onclick="window.print()" class="btn btn-secondary">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                     <i class="fas fa-print me-1"></i> Print View
                 </button>
             </div>
@@ -159,6 +207,7 @@
         </div>
     </div>
 </div>
+<<<<<<< HEAD
 
 @push('styles')
 <style>
@@ -176,4 +225,6 @@
     }
 </style>
 @endpush
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 @endsection

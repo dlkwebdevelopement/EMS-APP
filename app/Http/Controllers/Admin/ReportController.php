@@ -19,12 +19,20 @@ class ReportController extends Controller
 
     public function index()
     {
+<<<<<<< HEAD
         $month       = (int) Carbon::now()->month;
         $year        = (int) Carbon::now()->year;
         $employees   = Employee::where('is_active', true)->orderBy('name')->get();
         $departments = Employee::distinctNormalizedDepartments();
 
         return view('admin.reports.index', compact('month', 'year', 'employees', 'departments'));
+=======
+        $month     = (int) Carbon::now()->month;
+        $year      = (int) Carbon::now()->year;
+        $employees = Employee::where('is_active', true)->orderBy('name')->get();
+
+        return view('admin.reports.index', compact('month', 'year', 'employees'));
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     }
 
     // =========================================================================
@@ -79,6 +87,7 @@ class ReportController extends Controller
             'year'  => 'required|integer|min:2000|max:2100',
         ]);
 
+<<<<<<< HEAD
         $month      = (int) $request->month;
         $year       = (int) $request->year;
         $department = $request->filled('department') ? trim($request->department) : null;
@@ -94,6 +103,16 @@ class ReportController extends Controller
         }
 
         $payrolls = $payrollQuery->orderBy('created_at', 'desc')->get();
+=======
+        $month = (int) $request->month;
+        $year  = (int) $request->year;
+
+        $payrolls = Payroll::with('employee')
+            ->where('month', $month)
+            ->where('year',  $year)
+            ->orderBy('created_at', 'desc')
+            ->get();
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
         $summary = [
             'total_employees'  => $payrolls->count(),

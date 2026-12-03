@@ -41,15 +41,26 @@ class EmployeeController extends Controller
         }
 
         if ($request->filled('department')) {
+<<<<<<< HEAD
             $query->forDepartment($request->department);
+=======
+            $query->where('department', $request->department);
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
         }
 
         if ($request->filled('status')) {
             $query->where('is_active', $request->status);
         }
 
+<<<<<<< HEAD
         // Get normalized distinct departments for filter dropdown
         $departments = Employee::distinctNormalizedDepartments();
+=======
+        // Get departments for filter dropdown (cached for 1 hour)
+        $departments = cache()->remember('employee_departments', 3600, function () {
+            return Employee::distinct()->pluck('department');
+        });
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
         $employees = $query->orderBy('created_at', 'desc')->paginate(15)->withQueryString();
 

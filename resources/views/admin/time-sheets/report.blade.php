@@ -8,12 +8,15 @@
 @section('content')
 <div class="container-fluid px-0">
 
+<<<<<<< HEAD
     <div class="d-flex justify-content-between align-items-center mb-4 no-print">
         <a href="{{ route('admin.time-sheets.index') }}" class="btn btn-outline-primary btn-sm">
             <i class="fas fa-arrow-left me-1"></i> Back to Time Sheets
         </a>
     </div>
 
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     {{-- Stats Cards Row --}}
     <div class="row g-4 mb-5 stagger-children">
         <div class="col-xl-3 col-md-6">

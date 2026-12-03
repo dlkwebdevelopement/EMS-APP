@@ -30,7 +30,11 @@
                     <i class="fas fa-chart-pie me-1 text-primary"></i> Analytics
                 </a>
                 <button type="button" class="btn btn-success text-white fw-bold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#quickCreateLeaveModal">
+<<<<<<< HEAD
                     <i class="fas fa-plus me-1"></i> New Request
+=======
+                    <i class="fas fa-plus me-1"></i> + New Request
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                 </button>
                 <button type="button" class="btn btn-success text-white fw-bold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#editLeaveBalanceModal">
                     <i class="fas fa-balance-scale me-1"></i> Edit Leave Balances
@@ -138,7 +142,11 @@
                         <option value="paternity" {{ request('leave_type') == 'paternity' ? 'selected' : '' }}>Paternity Leave</option>
                     </select>
                 </div>
+<<<<<<< HEAD
                 <div class="col-md-2">
+=======
+                <div class="col-md-3">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                     <label class="form-label fw-bold small">Employee</label>
                     <select name="employee_id" class="form-select">
                         <option value="">All Employees</option>
@@ -157,12 +165,21 @@
                     <label class="form-label fw-bold small">To Date</label>
                     <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
                 </div>
+<<<<<<< HEAD
                 <div class="col-md-2">
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn btn-primary flex-grow-1 fw-bold px-3" title="Apply Filter">
                             <i class="fas fa-search"></i>
                         </button>
                         <a href="{{ route('admin.leaves.index') }}" class="btn btn-outline-secondary px-3" title="Reset Filter">
+=======
+                <div class="col-md-1">
+                    <div class="d-flex gap-1">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <a href="{{ route('admin.leaves.index') }}" class="btn btn-outline-secondary">
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                             <i class="fas fa-undo"></i>
                         </a>
                     </div>

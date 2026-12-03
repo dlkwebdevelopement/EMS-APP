@@ -363,8 +363,11 @@
             -webkit-backdrop-filter: var(--blur);
             border: 1.5px solid var(--glass-b);
             box-shadow: var(--shadow);
+<<<<<<< HEAD
             position: relative;
             z-index: 1030;
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
         }
 
         .topbar-left {
@@ -719,8 +722,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+<<<<<<< HEAD
             gap: 0.75rem;
             height: 100%;
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
             transition: var(--tr);
             position: relative;
             overflow: hidden;
@@ -775,7 +781,10 @@
             opacity: .95;
             position: relative;
             z-index: 1;
+<<<<<<< HEAD
             flex-shrink: 0;
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .2));
         }
 
@@ -788,8 +797,11 @@
             position: relative;
             z-index: 1;
             text-align: right;
+<<<<<<< HEAD
             flex: 1;
             min-width: 0;
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
         }
 
         .stats-info h3 {
@@ -824,7 +836,10 @@
             border-radius: 20px;
             font-size: .68rem;
             color: rgba(255, 255, 255, .9);
+<<<<<<< HEAD
             white-space: nowrap;
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
         }
 
         .stats-trend.up {
@@ -1390,6 +1405,7 @@
                 font-size: 1.4rem;
             }
         }
+<<<<<<< HEAD
 
         /* ══════════════════════════════════════
            PRINT BASE RULES
@@ -1425,6 +1441,8 @@
                 overflow: visible !important;
             }
         }
+=======
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
     </style>
 
     @stack('styles')
@@ -1981,9 +1999,15 @@
                             </span>
                         @endif
                     </a>
+<<<<<<< HEAD
                     <a href="{{ route('admin.settings.index') }}" class="topbar-btn text-dark text-decoration-none" data-bs-toggle="tooltip" title="Settings">
                         <i class="fas fa-cog"></i>
                     </a>
+=======
+                    <button class="topbar-btn" data-bs-toggle="tooltip" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
                 @endif
                 @php
                     $currentUser = Auth::guard('admin')->user() ?? Auth::guard('web')->user();
@@ -1993,6 +2017,7 @@
                         : (optional($currentUser)->is_team_leader ? 'Team Leader (TL)' : (optional($currentUser)->role === 'sales' ? 'Sales Executive' : 'Staff Member'));
                     $profileRoute = $isSalesSide ? route('sales.profile') : (Auth::guard('admin')->check() ? route('admin.profile') : route('employee.profile'));
                 @endphp
+<<<<<<< HEAD
                 <div class="dropdown">
                     <button type="button" class="user-chip text-decoration-none border-0" id="userProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                         <div class="text-start">
@@ -2041,6 +2066,24 @@
                         </li>
                     </ul>
                 </div>
+=======
+                <a href="{{ $profileRoute }}" class="user-chip text-decoration-none">
+                    <div>
+                        <span class="u-name">
+                            {{ $currentUserName }}
+                            @if(optional($currentUser)->employee_code)
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success font-monospace ms-1" style="font-size: 0.65rem; vertical-align: middle;">
+                                    {{ $currentUser->employee_code }}
+                                </span>
+                            @endif
+                        </span>
+                        <span class="u-role">{{ $currentUserRole }}</span>
+                    </div>
+                    <div class="user-avatar">
+                        {{ strtoupper(substr($currentUserName, 0, 2)) }}
+                    </div>
+                </a>
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
             </div>
         </div>
 

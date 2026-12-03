@@ -382,6 +382,7 @@ Route::get('/', function () {
 
         // ── Payroll ──────────────────────────────────────────────────────
         Route::get('payroll', [PayrollController::class, 'index'])->name('payroll.index');
+<<<<<<< HEAD
         Route::get('payroll/export', [PayrollController::class, 'export'])->name('payroll.export');
         Route::get('payroll/summary', [PayrollController::class, 'summary'])->name('payroll.summary');
         Route::post('payroll/process', [PayrollController::class, 'process'])->name('payroll.process');
@@ -395,6 +396,21 @@ Route::get('/', function () {
         Route::post('payroll/{payroll}/mark-paid', [PayrollController::class, 'markAsPaid'])->name('payroll.mark-paid');
         Route::put('payroll/{payroll}', [PayrollController::class, 'update'])->name('payroll.update');
         Route::delete('payroll/{payroll}', [PayrollController::class, 'destroy'])->name('payroll.destroy');
+=======
+        Route::get('payroll/{payroll}', [PayrollController::class, 'show'])->name('payroll.show');
+        Route::post('payroll/process', [PayrollController::class, 'process'])->name('payroll.process');
+        Route::post('payroll/bulk-generate', [PayrollController::class, 'bulkGeneratePayslips'])->name('payroll.bulk-generate');
+        Route::get('payroll/{payroll}/generate-payslip', [PayrollController::class, 'generatePayslip'])->name('payroll.generate-payslip');
+        Route::get('payroll/payslip/{payslip}/download', [PayrollController::class, 'downloadPayslip'])->name('payroll.download-payslip');
+        Route::post('payroll/payslip/{payslip}/send-email', [PayrollController::class, 'sendPayslipEmail'])->name('payroll.send-payslip-email');
+        Route::post('payroll/{payroll}/mark-paid', [PayrollController::class, 'markAsPaid'])->name('payroll.mark-paid');
+        Route::put('payroll/{payroll}', [PayrollController::class, 'update'])->name('payroll.update');
+        Route::delete('payroll/{payroll}', [PayrollController::class, 'destroy'])->name('payroll.destroy');
+        Route::get('payroll/export', [PayrollController::class, 'export'])->name('payroll.export');
+        Route::post('payroll/employee/{employee}/calculate', [PayrollController::class, 'calculateSingle'])->name('payroll.calculate-single');
+        Route::post('payroll/clear-all', [PayrollController::class, 'clearAll'])->name('payroll.clear-all');
+        Route::get('payroll/summary', [PayrollController::class, 'summary'])->name('payroll.summary');
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
         // ── Time Sheets (Admin) - FIXED ROUTE ORDER ──────────────────────────
         Route::prefix('time-sheets')->name('time-sheets.')->group(function () {

@@ -208,7 +208,15 @@ class AuthController extends Controller
      */
     private function getListStats(int $totalEmployees): array
     {
+<<<<<<< HEAD
         $departments = Employee::departmentStrength();
+=======
+        $departments = Employee::select('department', DB::raw('count(*) as total'))
+            ->whereNotNull('department')
+            ->groupBy('department')
+            ->pluck('total', 'department')
+            ->toArray();
+>>>>>>> e634e45e0abb75ec7702a424fcd4cd7b81fb8853
 
         $upcomingBirthdays = Employee::whereNotNull('date_of_birth')
             ->get()
